@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    id="cordova-plugin-nearbyconnections" version="0.0.1">
+    <name>NearByConnections</name>
+    <js-module src="www/plugin_nearbyconnections.js" name="nearbyconnections">
+        <clobbers target="nearbyconnections" />
+    </js-module>
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="NearByConnectionsPlugin" >
+                <param name="android-package" value="jp.or.sample.plugin.NearByConnections.Main"/>
+                <param name="onload" value="true" />
+            </feature>
+        </config-file>
+        <config-file target="AndroidManifest.xml" parent="/*">
+<!--
+            <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+            <uses-permission android:maxSdkVersion="31" android:name="android.permission.CHANGE_WIFI_STATE" />
+            <uses-permission android:maxSdkVersion="28" android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:minSdkVersion="29" android:maxSdkVersion="31" android:name="android.permission.ACCESS_FINE_LOCATION" />
+            <uses-permission android:maxSdkVersion="30" android:name="android.permission.BLUETOOTH" />
+            <uses-permission android:maxSdkVersion="30" android:name="android.permission.BLUETOOTH_ADMIN" />
+            <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_ADVERTISE" />
+            <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_CONNECT" />
+            <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_SCAN" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+-->
+            <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+            <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+            <uses-permission android:name="android.permission.BLUETOOTH" />
+            <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+            <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+            <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+            <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+            <uses-permission android:name="android.permission.NFC" />
+            <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+        </config-file>
+        <framework src="com.google.android.gms:play-services-nearby:19.3.0" />
+        <source-file src="src/android/jp/or/sample/plugin/NearByConnections/Main.java" target-dir="src/jp/or/sample/plugin/NearByConnections" />
+    </platform>
+    <platform name="ios">
+    </platform>
+</plugin>
